@@ -640,3 +640,4 @@ function promediarEdades(personas) {
 
 console.log(promediarEdades(grupo)); // 25
 console.log(promediarEdades(grupo)); // Debería mostrar: 25
+
