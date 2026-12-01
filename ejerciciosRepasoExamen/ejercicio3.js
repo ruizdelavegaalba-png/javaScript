@@ -6,7 +6,11 @@ console.log("Ejercicio 1: Bucle for");
 // Escribe una función llamada 'imprimirDel1Al10' que use un bucle for para
 // imprimir los números del 1 al 10.
 
-// Tu código aquí
+function imprimirDel1Al10(n){
+    for(let i = 1; i <= 10; i++){
+        console.log(i);
+    }
+}
 
 imprimirDel1Al10();
 // Debería imprimir: 1 2 3 4 5 6 7 8 9 10 (uno por línea)
@@ -17,7 +21,11 @@ console.log("\nEjercicio 2: Bucle for hacia atrás");
 // Escribe una función llamada 'cuentaAtras' que use un bucle for para
 // imprimir los números desde n hasta 1.
 
-// Tu código aquí
+function cuentaAtras(n){
+    for(let i = n ; i >= 1; i--){
+        console.log(i);
+    }
+}
 
 cuentaAtras(5);
 // Debería imprimir: 5 4 3 2 1
@@ -28,7 +36,13 @@ console.log("\nEjercicio 3: Bucle for (suma)");
 // Escribe una función llamada 'sumarHasta' que use un bucle for para sumar
 // los números del 1 al n y devuelva el resultado.
 
-// Tu código aquí
+function sumarHasta(n){
+    let suma = 0;
+    for(let i = 1; i <= n; i++){
+        suma += i; 
+    }
+    return suma;
+}
 
 console.log(sumarHasta(5));  // Debería mostrar: 15
 console.log(sumarHasta(10)); // Debería mostrar: 55
@@ -39,7 +53,9 @@ console.log("\nEjercicio 4: Bucle for con array");
 // Escribe una función llamada 'contarAprobados' que use un bucle for clásico
 // (con índice) para contar cuántas notas del array son 5 o más.
 
-// Tu código aquí
+function contarAprobados(){
+    
+}
 
 console.log(contarAprobados([4, 6, 8, 3, 5])); // Debería mostrar: 3
 console.log(contarAprobados([1, 2]));          // Debería mostrar: 0
