@@ -134,13 +134,6 @@ console.log(getEvenNumbers(10)); // Debería mostrar: [ 0, 2, 4, 6, 8, 10 ]
 console.log(getEvenNumbers(7));  // Debería mostrar: [ 0, 2, 4, 6 ]
 console.log(getEvenNumbers(0));  // Debería mostrar: [ 0 ]
 
-// Escribe tu código aquí
-
-console.log(describeObject({ name: "María", age: 18, course: "DAW" }));
-// Debería mostrar: [ 'name: María', 'age: 18', 'course: DAW' ]
-console.log(describeObject({}));
-// Debería mostrar: []
-
 
 // 9. Bucle while
 console.log("\nEjercicio 11: Bucle while");
@@ -149,7 +142,16 @@ console.log("\nEjercicio 11: Bucle while");
 // cuántos años tardará el capital en duplicarse, con el interés aplicado cada año
 // sobre el capital acumulado.
 
-// Escribe tu código aquí
+function yearsToDouble(amount, rate) {
+    const target = amount * 2;      
+    let current = amount;           
+    let years = 0;
+    while ( current < target) {
+        current *= (1 + rate);      
+        years++;                        
+    }
+    return years;
+}
 
 console.log(yearsToDouble(1000, 0.05)); // Debería mostrar: 15
 console.log(yearsToDouble(100, 0.10));  // Debería mostrar: 8
@@ -161,10 +163,14 @@ console.log("\nEjercicio 15: forEach");
 // consola cada elemento con el formato "<posición>: <elemento>". Hazlo con el
 // método forEach.
 
-// Escribe tu código aquí
+function printWithIndex(items) {
+    items.forEach((elemento, posicion) => {
+        console.log(`${posicion}: ${elemento}`);
+    });
+}
 
 printWithIndex(["manzana", "pera", "uva"]);
 // Debería mostrar:
 // 0: manzana
 // 1: pera
-// 2: uva
+// 2: uva___

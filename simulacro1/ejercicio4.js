@@ -4,7 +4,16 @@ console.log("Ejercicio 1: Number (conversión)");
 // y devuelva la suma de aquellos que representen un número válido, ignorando
 // los demás.
 
-// Escribe tu código aquí
+function sumStrings(values) {
+    let total = 0;
+    for (const value of values) {
+        const number = Number(value);   // "10" → 10, "abc" → NaN
+        if (!Number.isNaN(number)) {    // solo sumo si es un número válido
+            total += number;
+        }
+    }
+    return total;
+}
 
 console.log(sumStrings(["10", "20", "abc", "5"])); // Debería mostrar: 35
 console.log(sumStrings(["1.5", "2.5"]));           // Debería mostrar: 4
@@ -17,7 +26,9 @@ console.log("\nEjercicio 2: Number (decimales)");
 // devuelva un string con el precio con exactamente 2 decimales, un espacio y
 // el símbolo €.
 
-// Escribe tu código aquí
+function formatPrice(amount) {
+    return `${amount.toFixed(2)} €`;   // toFixed(2) → siempre 2 decimales (y redondea)
+}
 
 console.log(formatPrice(5));         // Debería mostrar: 5.00 €
 console.log(formatPrice(1234.5678)); // Debería mostrar: 1234.57 €
@@ -31,11 +42,13 @@ console.log("\nEjercicio 3: Boolean (valores falsy)");
 // null o undefined, en cuyo caso devolverá el valor por defecto. Ten en cuenta
 // que 0 y false son valores válidos y no deben sustituirse.
 
-// Escribe tu código aquí
+function getValueOrDefault(value, defaultValue) {
+    return value ?? defaultValue;   // ?? solo cambia null y undefined (no 0 ni false)
+}
 
-console.log(getValueOrDefault(0, 10));         // Debería mostrar: 0
-console.log(getValueOrDefault(false, true));   // Debería mostrar: false
-console.log(getValueOrDefault(null, 10));      // Debería mostrar: 10
+console.log(getValueOrDefault(0, 10));          // Debería mostrar: 0
+console.log(getValueOrDefault(false, true));    // Debería mostrar: false
+console.log(getValueOrDefault(null, 10));       // Debería mostrar: 10
 console.log(getValueOrDefault(undefined, "x")); // Debería mostrar: x
 
 
@@ -45,7 +58,20 @@ console.log("\nEjercicio 4: Math (aleatorios)");
 // máximo (max) y devuelva un número entero aleatorio entre ambos, los dos
 // incluidos.
 
-// Escribe tu código aquí
+function randomBetween(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// Prueba: tiramos 1000 veces entre 3 y 6 y guardamos los resultados
+const seen = new Set();
+let allInRange = true;
+for (let i = 0; i < 1000; i++) {
+    const n = randomBetween(3, 6);
+    seen.add(n);
+    if (n < 3 || n > 6) {
+        allInRange = false;
+    }
+}
 
 console.log(allInRange);                 // Debería mostrar: true
 console.log([...seen].sort().join(",")); // Debería mostrar: 3,4,5,6
@@ -57,9 +83,11 @@ console.log("\nEjercicio 5: Set");
 // un array nuevo sin elementos repetidos, conservando el orden de la primera
 // aparición de cada uno.
 
-// Escribe tu código aquí
+function removeDuplicates(items) {
+    return [...new Set(items)];   // un Set no admite repetidos; el spread lo vuelve array
+}
 
-console.log(removeDuplicates([1, 2, 2, 3, 3, 3]));  // Debería mostrar: [ 1, 2, 3 ]
+console.log(removeDuplicates([1, 2, 2, 3, 3, 3]));   // Debería mostrar: [ 1, 2, 3 ]
 console.log(removeDuplicates(["a", "b", "a", "c"])); // Debería mostrar: [ 'a', 'b', 'c' ]
 
 
@@ -69,12 +97,19 @@ console.log("\nEjercicio 6: Map");
 // (words) y devuelva un Map donde cada clave sea una palabra y su valor, las
 // veces que aparece en el array.
 
-// Escribe tu código aquí
+function countOccurrences(words) {
+    const counts = new Map();
+    for (const word of words) {
+        const current = counts.get(word) ?? 0;   // si no está, empieza en 0
+        counts.set(word, current + 1);
+    }
+    return counts;
+}
 
 const fruitCount = countOccurrences(["pera", "manzana", "pera", "uva", "pera"]);
-console.log(fruitCount.get("pera"));            // Debería mostrar: 3
-console.log(fruitCount.size);                   // Debería mostrar: 3
-console.log(Object.fromEntries(fruitCount));    // Debería mostrar: { pera: 3, manzana: 1, uva: 1 }
+console.log(fruitCount.get("pera"));         // Debería mostrar: 3
+console.log(fruitCount.size);                // Debería mostrar: 3
+console.log(Object.fromEntries(fruitCount)); // Debería mostrar: { pera: 3, manzana: 1, uva: 1 }
 
 
 // 7. Date (diferencia entre fechas)
@@ -83,7 +118,12 @@ console.log("\nEjercicio 7: Date (diferencia entre fechas)");
 // ISO "AAAA-MM-DD" (startDate y endDate) y devuelva cuántos días hay entre
 // ellas.
 
-// Escribe tu código aquí
+function daysBetween(startDate, endDate) {
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    const msPerDay = 1000 * 60 * 60 * 24;              // milisegundos en un día
+    return Math.round((end - start) / msPerDay);       // restar fechas da milisegundos
+}
 
 console.log(daysBetween("2026-01-01", "2026-12-25")); // Debería mostrar: 358
 console.log(daysBetween("2026-02-28", "2026-03-01")); // Debería mostrar: 1
@@ -96,7 +136,11 @@ console.log("\nEjercicio 8: Date (último día del mes)");
 // (month, de 1 a 12 como lo usamos en la vida real) y devuelva cuántos días
 // tiene ese mes en ese año.
 
-// Escribe tu código aquí
+function getDaysInMonth(year, month) {
+    // Truco: el "día 0" del mes siguiente es el último día de este mes.
+    // Como en Date los meses van de 0 a 11, pasar 'month' tal cual ya es "el siguiente".
+    return new Date(year, month, 0).getDate();
+}
 
 console.log(getDaysInMonth(2026, 2));  // Debería mostrar: 28
 console.log(getDaysInMonth(2024, 2));  // Debería mostrar: 29
@@ -109,7 +153,12 @@ console.log("\nEjercicio 9: Date (formatear)");
 // Escribe una función llamada 'formatDate' que reciba un objeto Date y devuelva
 // la fecha en formato "DD/MM/AAAA", con el día y el mes siempre con dos cifras.
 
-// Escribe tu código aquí
+function formatDate(date) {
+    const day = date.getDate().toString().padStart(2, "0");
+    const month = (date.getMonth() + 1).toString().padStart(2, "0");   // +1: los meses van de 0 a 11
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
+}
 
 console.log(formatDate(new Date(2026, 2, 5)));   // Debería mostrar: 05/03/2026
 console.log(formatDate(new Date(2026, 11, 25))); // Debería mostrar: 25/12/2026
