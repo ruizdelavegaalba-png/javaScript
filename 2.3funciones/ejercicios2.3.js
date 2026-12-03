@@ -6,7 +6,9 @@ console.log("Ejercicio 1: Función básica con return");
 // 'width' (number) y 'height' (number), y devuelva el área del rectángulo
 // (width * height).
 
-// Tu código aquí
+function calculateArea(width, height){
+    return width * height;
+}
 
 console.log(calculateArea(4, 5));  // Debería mostrar: 20
 console.log(calculateArea(3, 3));  // Debería mostrar: 9
@@ -16,7 +18,9 @@ console.log("\nEjercicio 2: Parámetros por defecto");
 // Escribe una función llamada 'greetUser' que tome un parámetro 'name'
 // con valor por defecto "guest", y devuelva el texto "Hola, <name>".
 
-// Tu código aquí
+function greetUser(name = guest) {
+    return `Hola ${name}`;
+}
 
 console.log(greetUser("Marta")); // Debería mostrar: 'Hola, Marta'
 console.log(greetUser());        // Debería mostrar: 'Hola, guest'
@@ -28,7 +32,9 @@ console.log("\nEjercicio 3: Paso por valor con primitivos");
 // lo devuelva (sin 'return'). El objetivo es comprobar que la variable
 // original fuera de la función no cambia.
 
-// Tu código aquí
+function tryToDouble(number){
+    number * 2;
+}
 
 let value = 10;
 tryToDouble(value);
